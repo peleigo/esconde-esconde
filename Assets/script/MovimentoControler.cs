@@ -22,10 +22,15 @@ public class MovimentoControler : NetworkBehaviour
             Vector3 direcao = new Vector3(horizontal, 0, vertical);
             if (direcao.magnitude > 0.1f)
             {
-                //Movimento do personagem
-                characterController.Move(direcao * speed * Runner.DeltaTime);
-                //rotacao do personagem
-                transform.rotation = Quaternion.LookRotation(direcao);
+                characterController.Move(transform.forward * vertical * speed * Runner.DeltaTime);
+                float rotationspeed = speed * 10;
+                transform.Rotate(new Vector3(0,horizontal * speed * rotationspeed * Runner.DeltaTime, 0));
+                #region 1° animacao
+                ////Movimento do personagem
+                //characterController.Move(direcao * speed * Runner.DeltaTime);
+                ////rotacao do personagem
+                //transform.rotation = Quaternion.LookRotation(direcao);
+                #endregion
                 Animator.SetBool("pode andar", true);
             }
             else

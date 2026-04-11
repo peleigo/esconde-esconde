@@ -10,7 +10,11 @@ public class PlayerSpawn : SimulationBehaviour, IPlayerJoined
     {
         if (player == Runner.LocalPlayer)
         {
-            Runner.Spawn(playerPrefab, Vector3.zero, Quaternion.identity, player);
+            var objetoDaRede = Runner.Spawn(playerPrefab,
+                new Vector3(0, -1, 0),
+                Quaternion.identity,
+                player);
+            Runner.SetPlayerObject(player, objetoDaRede);
         }
     }
 }
